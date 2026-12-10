@@ -49,11 +49,11 @@
     },
 
     "cpu": {
-        "format": "cpu {}%"
+        "format": " {}%"
     },
 
     "memory": {
-        "format": "ram {}%"
+        "format": "󰍜 {}%"
     },
 
     "backlight": {
