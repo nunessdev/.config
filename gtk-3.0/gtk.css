@@ -1,0 +1,66 @@
+
+@define-color theme_bg_color #181616;
+@define-color theme_base_color #1d1c19;
+@define-color theme_text_color #c5c9c5;
+@define-color theme_fg_color #c5c9c5;
+
+@define-color theme_selected_bg_color #2d4f67;
+@define-color theme_selected_fg_color #dcd7ba;
+
+@define-color theme_unfocused_bg_color #181616;
+@define-color theme_unfocused_fg_color #c8c093;
+
+@define-color insensitive_bg_color #242222;
+@define-color insensitive_fg_color #737c73;
+
+@define-color borders #393836;
+
+@define-color accent_color #8ba4b0;
+@define-color accent_bg_color #8ba4b0;
+@define-color accent_fg_color #181616;
+
+/* Windows */
+window,
+.background {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+/* Views */
+.view,
+textview,
+treeview {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+}
+
+/* Buttons */
+button {
+    background-color: #282727;
+    color: @theme_fg_color;
+    border-color: @borders;
+}
+
+button:hover {
+    background-color: #393836;
+}
+
+/* Selection */
+selection {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+/* Entries */
+entry {
+    background-color: #1d1c19;
+    color: @theme_text_color;
+    border-color: @borders;
+}
+
+/* Headerbars */
+headerbar {
+    background-color: #181616;
+    color: @theme_fg_color;
+}
+
