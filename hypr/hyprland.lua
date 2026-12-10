@@ -36,7 +36,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "thunar"
+local fileManager = "dolphin"
 local menu = "hyprlauncher"
 
 
@@ -57,7 +57,8 @@ local menu = "hyprlauncher"
 
 hl.on("hyprland.start", function ()
 	hl.exec_cmd("waybar & hyprpaper")
-	hl.exec_cmd("hypridle")
+	hl.exec_cmd("hypridle & hyprsunset")
+	hl.exec_cmd("systemctl --user start hyprpolkitagent")
 end)
 
 -------------------------------
@@ -68,6 +69,7 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("QT_QPA_PLATFORMTHEME","hyprqt6engine")
 
 
 -----------------------
@@ -94,52 +96,46 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -----------------------
 
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
+local c = {
+    bg = "rgb(181616)",
+    bg_dark = "rgb(0d0c0c)",
+    bg_select = "rgb(393836)",
+    fg = "rgb(c5c9c5)",
+    fg_dim = "rgb(c8c093)",
+    accent = "rgb(8ba4b0)",
+    accent2 = "rgb(8992a7)",
+    urgent = "rgb(e82424)",
+}
+
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = 20,
-
-        border_size = 2,
-
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
-        },
-
-        -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-        resize_on_border = false,
-
-        -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
-        allow_tearing = false,
-
-        layout = "dwindle",
-    },
-
-    decoration = {
-        rounding       = 10,
-        rounding_power = 2,
-
-        -- Change transparency of focused and unfocused windows
-        active_opacity   = 1.0,
-        inactive_opacity = 1.0,
-
-        shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = 0xee1a1a1a,
-        },
-
-        blur = {
-            enabled   = true,
-            size      = 3,
-            passes    = 1,
-            vibrancy  = 0.1696,
+            active_border = { colors = { c.accent, c.accent2 }, angle = 45 },
+            inactive_border = c.bg_select,
+            nogroup_border = c.bg_dark,
+            nogroup_border_active = c.accent,
         },
     },
-
-    animations = {
-        enabled = true,
+    group = {
+        col = {
+            border_active = c.accent,
+            border_inactive = c.bg_select,
+            border_locked_active = c.urgent,
+            border_locked_inactive = c.bg_dark,
+        },
+        groupbar = {
+            text_color = c.fg,
+            text_color_inactive = c.fg_dim,
+            col = {
+                active = c.bg_select,
+                inactive = c.bg_dark,
+                locked_active = c.urgent,
+                locked_inactive = c.bg_dark,
+            },
+        },
+    },
+    misc = {
+        background_color = c.bg,
     },
 })
 
