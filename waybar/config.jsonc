@@ -1,18 +1,17 @@
 {
     "position": "top",
-    "height": 35,
-    "spacing": 4,
+    "height": 30,
+    "spacing": 0,
 
-    // matches hyprland gaps_out = 10 (top right bottom left)
-    // bottom is 0 because hyprland already adds gaps_out between the bar and windows
-    "margin": "10 10 0 10",
+    "margin": "0 0 0 0",
 
     "modules-left": [
-        "hyprland/workspaces"
+        "custom/arch",
+	"hyprland/window"
     ],
 
     "modules-center": [
-        "clock"
+        "hyprland/workspaces"
     ],
 
     "modules-right": [
@@ -20,23 +19,40 @@
         "network",
         "cpu",
         "memory",
-        "pulseaudio",
-        "backlight",
-        "power-profiles-daemon",
-        "battery"
+	"clock"
     ],
 
+    "custom/arch": {
+	"format": "󰣇",
+	"tooltip": false
+    },
+
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 30,
+        "separate-outputs": true
+    },
+
     "hyprland/workspaces": {
-        "format": "{name}",
+        "format": "{icon}",
+        "format-icons": {
+            "1": "I",
+            "2": "II",
+            "3": "III",
+            "4": "IV"
+        },
         "on-click": "activate",
         "all-outputs": true,
         "persistent-workspaces": {
             "*": [1, 2, 3, 4]
-        }
+        },
+	"tooltip": false 
     },
 
     "clock": {
-        "format": "{:%I:%M %p}"
+        "format": "{:%I:%M %p}",
+	"tooltip": true,
+        "tooltip-format": "{:%A, %B %d, %Y}"
     },
 
     "network": {
@@ -49,44 +65,11 @@
     },
 
     "cpu": {
-        "format": " {}%"
+        "format": "CPU {}%"
     },
 
     "memory": {
-        "format": "󰍜 {}%"
-    },
-
-    "backlight": {
-        "format": "bl {percent}%",
-        "tooltip-format": "Backlight {percent}%",
-        "reverse-scrolling": true
-    },
-
-    "pulseaudio": {
-        "format": "vol {volume}%",
-        "format-muted": "vol muted",
-        "reverse-scrolling": true,
-        "on-click": "pavucontrol"
-    },
-
-    // click cycles through the profiles
-    "power-profiles-daemon": {
-        "format": "pwr {icon}",
-        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-        "format-icons": {
-            "default": "?",
-            "performance": "perf",
-            "balanced": "bal",
-            "power-saver": "save"
-        }
-    },
-
-    "battery": {
-        "format": "bat {capacity}%",
-        "format-charging": "chg {capacity}%",
-        "states": {
-            "warning": 30,
-            "critical": 15
-        }
+        "format": "RAM {}%"
     }
+
 }

@@ -375,3 +375,14 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+hl.workspace_rule({ workspace = "1", default_name = "I" })
+hl.workspace_rule({ workspace = "2", default_name = "II" })
+hl.workspace_rule({ workspace = "3", default_name = "III" })
+hl.workspace_rule({ workspace = "4", default_name = "IV" })
+hl.workspace_rule({ workspace = "5", default_name = "V" })
+hl.workspace_rule({ workspace = "6", default_name = "VI" })
+hl.workspace_rule({ workspace = "7", default_name = "VII" })
+hl.workspace_rule({ workspace = "8", default_name = "VIII" })
+hl.workspace_rule({ workspace = "9", default_name = "IX" })
+hl.workspace_rule({ workspace = "10", default_name = "X" })

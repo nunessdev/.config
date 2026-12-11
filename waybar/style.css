@@ -1,27 +1,31 @@
 * {
     font-family: "3270 Nerd Font Mono";
-    font-size: 14px;
+    font-size: 18px;
     font-weight: bold;
     min-height: 0;
     border: none;
     border-radius: 0;
 }
 
-/* matches hyprland: rounding = 10 */
 window#waybar {
-    background: rgba(48, 48, 48, 0.8);
-    color: #cdd6f4;
-    border-radius: 10px;
+    background: #0D0C0C;
+    color: #C5C9C5;
 }
 
 tooltip {
-    background: rgba(30, 30, 30, 0.95);
-    border: 1px solid #45475a;
-    border-radius: 6px;
+    background: #0D0C0C;
+    border: 1px solid #C5C9C5;
 }
 
 tooltip label {
-    color: #cdd6f4;
+    color: #C5C9C5;
+}
+
+#custom-arch {
+    font-size: 25px;
+    margin-left: 10px;
+    margin-right: 10px;
+    color: #8BA4B0;
 }
 
 /* shared module spacing + color */
@@ -29,13 +33,9 @@ tooltip label {
 #tray,
 #network,
 #cpu,
-#memory,
-#pulseaudio,
-#backlight,
-#power-profiles-daemon,
-#battery {
+#memory {
     padding: 0 10px;
-    color: #cdd6f4;
+    color: #C5C9C5;
 }
 
 /* workspaces */
@@ -44,62 +44,25 @@ tooltip label {
 }
 
 #workspaces button {
-    color: #9399b2;
+    color: #C5C9C5;
     background: transparent;
     padding: 0 8px;
     border-bottom: 2px solid transparent;
-}
-
-#workspaces button.empty {
-    color: #6c7086;
 }
 
 /* reset the GTK theme's default hover highlight */
 #workspaces button:hover {
     background: transparent;
     box-shadow: none;
-    text-shadow: none;
+    text-shadow: #8BA4B0;
 }
 
 #workspaces button.active {
-    color: #cdd6f4;
-    border-bottom: 2px solid #59dffc;
+    color: #8BA4B0;
+    border-bottom: 2px solid #8BA4B0;
 }
 
 #workspaces button.urgent {
     color: #ff2242;
 }
 
-/* power profiles */
-#power-profiles-daemon.performance {
-    color: #faa567;
-}
-
-#power-profiles-daemon.balanced {
-    color: #59dffc;
-}
-
-#power-profiles-daemon.power-saver {
-    color: #4b99f8;
-}
-
-/* status colors, only when something needs attention */
-#network.disconnected {
-    color: #ff2242;
-}
-
-#pulseaudio.muted {
-    color: #ff2242;
-}
-
-#battery.charging {
-    color: #fee967;
-}
-
-#battery.warning:not(.charging) {
-    color: #faa567;
-}
-
-#battery.critical:not(.charging) {
-    color: #ff2242;
-}
