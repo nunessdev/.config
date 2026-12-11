@@ -49,6 +49,11 @@
 	"tooltip": false 
     },
 
+    "tray": {
+        "icon-size": 18,
+        "spacing": 8
+    },
+
     "clock": {
         "format": "{:%I:%M %p}",
 	"tooltip": true,
