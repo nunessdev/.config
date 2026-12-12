@@ -23,9 +23,16 @@ tooltip label {
 
 #custom-arch {
     font-size: 25px;
-    margin-left: 10px;
-    margin-right: 10px;
     color: #8BA4B0;
+    padding: 0 10px;
+    border-right: 1px solid #6F736F;
+    border-image: linear-gradient(
+        to bottom,
+        transparent 25%,
+        #6F736F 25%,
+        #6F736F 75%,
+        transparent 75%
+    ) 1;
 }
 
 /* shared module spacing + color */
@@ -33,7 +40,8 @@ tooltip label {
 #tray,
 #network,
 #cpu,
-#memory {
+#memory,
+#window {
     padding: 0 10px;
     color: #C5C9C5;
 }
@@ -64,5 +72,17 @@ tooltip label {
 
 #workspaces button.urgent {
     color: #E82424;
+}
+
+#clock,
+#network {
+    border-left: 1px solid #6F736F;
+    border-image: linear-gradient(
+        to bottom,
+        transparent 25%,
+        #6F736F 25%,
+        #6F736F 75%,
+        transparent 75%
+    ) 1;
 }
 
