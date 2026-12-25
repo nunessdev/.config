@@ -1,0 +1,28 @@
+@import "style.css";
+
+/* 1080p: 0.75x of the 1440p sizes */
+* {
+    font-size: 16px;
+}
+
+#custom-arch {
+    font-size: 22px;
+    padding: 0 8px;
+}
+
+#clock,
+#tray,
+#network,
+#cpu,
+#memory,
+#window {
+    padding: 0 8px;
+}
+
+#workspaces {
+    margin: 0 3px;
+}
+
+#workspaces button {
+    padding: 0 6px;
+}
